@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="STATIC/estilos.css">
+    <title>Document</title>
+</head>
+<body>
+    <nav id = 'barra'>
+        <div>
+        <a href="{% url 'listado' %}">Listar Jovenes</a>
+        <a href="{% url 'crear' %}">Crear Joven</a>
+        <a href="{% url 'solicitud' %}">Crear Solicitud</a>
+        </div>
+    </nav>
+    <main id="cuerpo">
+        <div>
+        {% block content %}
+
+        {% endblock %}
+        </div>
+        
+    </main>
+    <footer>
+        <div>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. 
+            Totam cumque nemo dignissimos officiis quidem, corporis aut modi sed libero in? Molestias aperiam nesciunt, dicta rem possimus facilis quaerat soluta numquam.</p>
+        </div>
+    </footer>
+    
+</body>
+</html>

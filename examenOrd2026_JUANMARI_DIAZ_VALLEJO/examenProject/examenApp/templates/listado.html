@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<h1>Listado de jovenes</h1>
+<table border="2">
+    <div>
+        <tr>
+            <th>ID</th>
+            <th>Nombre completo</th>
+            <th>Telefono</th>
+            </tr>
+    </div>
+    <div>
+        {% for Joven in object_list %}
+        <tr>
+            <td>{{Joven.pk}}</td>
+            <td><a href="{% url 'detalle' pk=Joven.id %}">{{Joven.nombre_completo}}</a></td>
+            <td>{{Joven.telefono}}</td>
+        </tr>
+    {% endfor %}
+
+    </div>
+    
+</table>
+
+{% endblock %}

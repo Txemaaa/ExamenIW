@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Detalle de {{object.nombre_completo}}</h1>
+<div>
+    <ul>
+        <li>Nombre Completo: {{object.nombre_completo}}</li>
+        <li>Telefono: {{object.telefono}}</li>
+        <li>Dni: {{object.dni}}</li>
+        <li>Fecha de Alta: {{object.fecha_alta}}</li>
+        <li>Edad: {{object.edad}}</li>
+        <li>Emancipado: {{object.emancipado}}</li>
+    </ul>
+</div>
+<br>
+<div>
+    <table border = "2">
+        <tr>
+            <th>Mes</th>
+            <th>Tipo de Vivienda</th>
+            <th>Fecha de Solicitud</th>
+            <th>Precio mensual</th>
+        </tr>
+        {% for solicitud in object.solicitud_set.all %}
+            <tr>
+                <td>{{solicitud.mes}}</td>
+                <td>{{solicitud.tipo_vivienda}}</td>
+                <td>{{solicitud.fecha_solicitud}}</td>
+                <td>{{solicitud.precio_mensual}}</td>
+            </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
